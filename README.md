@@ -1,4 +1,4 @@
-# Pie Householh
+# Pie Household
 Trenger Node.js 22.5
 ```sh
 npm start
