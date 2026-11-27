@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Pie Household helps organize chores and track points.">
+    <title>Pie Household</title>
+    <link rel="stylesheet" href="/styles.css?v=6">
+    <script src="/app.js?v=6" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="auth-screen" class="auth-screen" aria-labelledby="brand-title">
+        <div class="auth-brand">
+          <h1 id="brand-title">Pie Household</h1>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" data-mode="login">Sign in</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-mode="register">Create account</button>
+          </div>
+          <form id="auth-form">
+            <label id="auth-name-wrap" class="field is-hidden">Display name
+              <input id="auth-name" name="name" autocomplete="name" maxlength="60">
+            </label>
+            <label class="field">Username
+              <input id="auth-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" spellcheck="false">
+            </label>
+            <label class="field">Password
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+            </label>
+            <p id="auth-error" class="form-error" role="alert"></p>
+            <button id="auth-submit" class="button button-dark button-wide" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </section>
+
+      <section id="board-screen" class="board-screen is-hidden" aria-label="Pie Household board">
+        <header class="topbar">
+          <a class="brand-lockup" href="/" aria-label="Pie Household home">
+            Pie Household
+          </a>
+          <div class="topbar-actions">
+            <div class="user-chip"><span id="user-initial" class="user-initial">A</span><span id="user-name"></span></div>
+            <button id="delete-profile-button" class="delete-profile-button" type="button">Delete profile</button>
+            <button id="logout-button" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
+          </div>
+        </header>
+
+        <div class="board-content">
+          <div class="greeting-row">
+            <div>
+              <p class="eyebrow">FAMILY OVERVIEW</p>
+              <h1>Chore overview</h1>
+              <p class="muted">Track assignments and household contributions.</p>
+            </div>
+          </div>
+
+          <section aria-labelledby="family-heading">
+            <div class="section-heading">
+              <div><p class="eyebrow">HOUSEHOLD</p><h2 id="family-heading">Family members <span id="member-total" class="count-pill">0</span></h2></div>
+              <button id="add-member-button" class="text-button" type="button"><span aria-hidden="true">+</span> Add member</button>
+            </div>
+            <div id="member-grid" class="member-grid"></div>
+          </section>
+
+          <section class="share-card" aria-labelledby="share-heading">
+            <div class="share-heading">
+              <div><p class="eyebrow">CONTRIBUTIONS</p><h2 id="share-heading">Contribution share</h2></div>
+              <div class="totals" aria-label="Choose pie chart data">
+                <button class="total-badge" type="button" data-chart-mode="chores" aria-pressed="true"><strong id="total-done">0</strong> done</button>
+                <button class="total-badge" type="button" data-chart-mode="points" aria-pressed="false"><strong id="total-points">0</strong> points</button>
+              </div>
+            </div>
+            <div class="chart-layout">
+              <div id="donut-chart" class="donut-chart" role="img" aria-label="No chores completed yet">
+                <svg class="donut-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="donut-track" cx="50" cy="50" r="40"></circle>
+                  <g id="donut-segments"></g>
+                </svg>
+                <div class="donut-center"><strong id="chart-total">0</strong><span id="chart-unit">chores</span></div>
+              </div>
+              <div id="chart-legend" class="chart-legend" aria-label="Member contribution shares"></div>
+            </div>
+            <p id="chart-empty" class="chart-empty is-hidden"></p>
+          </section>
+
+          <section class="chores-section" aria-labelledby="chores-heading">
+            <div class="section-heading chore-heading">
+              <div><p class="eyebrow">PENDING CHORES</p><h2 id="chores-heading">Chore list <span id="pending-total" class="count-pill">0</span></h2></div>
+              <button id="add-chore-button" class="button button-accent" type="button"><span aria-hidden="true">+</span> Add a chore</button>
+            </div>
+            <div id="pending-list" class="chore-list" role="region" aria-label="Pending chores" tabindex="0"></div>
+            <div id="empty-pending" class="empty-state is-hidden"><p>No pending chores.</p></div>
+          </section>
+
+          <section class="activity-section" aria-labelledby="activity-heading">
+            <div class="section-heading">
+            <div><p class="eyebrow">COMPLETED CHORES</p><h2 id="activity-heading">Chores done <span id="done-total" class="count-pill">0</span></h2></div>
+            </div>
+            <div id="activity-list" class="activity-list" role="region" aria-label="Completed chores" tabindex="0"></div>
+            <p id="empty-activity" class="empty-copy is-hidden">Completed chores will appear here.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="member-dialog" class="form-dialog">
+      <form id="member-form" method="dialog">
+        <div class="dialog-top"><span class="dialog-icon" aria-hidden="true">✳</span><button class="dialog-close" type="button" data-close="member-dialog" aria-label="Close">×</button></div>
+        <p class="eyebrow">HOUSEHOLD</p><h2>Add a family member</h2>
+        <p class="dialog-copy">Add a person to the family board.</p>
+        <label class="field">Name<input id="member-name" maxlength="50" required></label>
+        <p id="member-error" class="form-error" role="alert"></p>
+        <button class="button button-dark button-wide" type="submit">Add member <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog id="chore-dialog" class="form-dialog">
+      <form id="chore-form" method="dialog">
+        <div class="dialog-top"><span class="dialog-icon" aria-hidden="true">✳</span><button class="dialog-close" type="button" data-close="chore-dialog" aria-label="Close">×</button></div>
+        <p class="eyebrow">PENDING CHORES</p><h2>Add a chore</h2>
+        <p class="dialog-copy">Enter the task details and assign a family member.</p>
+        <label class="field">Chore<input id="chore-title" maxlength="100" required></label>
+        <label class="field">Description <span class="optional">(optional)</span><textarea id="chore-description" rows="3" maxlength="500"></textarea></label>
+        <label class="field">Assign to<select id="chore-member" required></select></label>
+        <label class="field">Points<input id="chore-points" type="number" min="0" max="10000" step="1" required></label>
+        <label class="check-field"><input id="chore-permanent" type="checkbox"> Permanent chore (can be repeated)</label>
+        <p id="chore-error" class="form-error" role="alert"></p>
+        <button class="button button-dark button-wide" type="submit">Add to the list <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+    <dialog id="delete-profile-dialog" class="form-dialog">
+      <form id="delete-profile-form" method="dialog">
+        <div class="dialog-top"><span class="dialog-icon delete-dialog-icon" aria-hidden="true">!</span><button class="dialog-close" type="button" data-close="delete-profile-dialog" aria-label="Close">×</button></div>
+        <p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>Delete profile</h2>
+        <p class="dialog-copy">This permanently deletes your account, family members, chores, and completion history. This action cannot be undone.</p>
+        <label class="field">Enter your username to confirm
+          <input id="delete-confirm-username" autocomplete="off" spellcheck="false" required>
+        </label>
+        <p id="delete-profile-error" class="form-error" role="alert"></p>
+        <div class="delete-actions">
+          <button class="button button-cancel" type="button" data-close="delete-profile-dialog">Cancel</button>
+          <button id="delete-profile-confirm" class="button button-danger" type="submit" disabled>Delete profile</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

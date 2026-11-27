@@ -1,0 +1,12 @@
+{
+  "name": "pie-household",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A shared household chore tracker",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
